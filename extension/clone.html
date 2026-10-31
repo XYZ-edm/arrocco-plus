@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il tuo clone · Arrocco Plus</title>
+<link rel="stylesheet" href="lib/chessground.base.css">
+<link rel="stylesheet" href="lib/chessground.cburnett.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<main class="review" style="grid-template-columns: var(--board) 400px">
+  <div class="boardcol">
+    <div class="player" id="ptop"></div>
+    <div id="board"></div>
+    <div class="player" id="pbot"></div>
+  </div>
+  <aside class="sidebar">
+    <div class="sb-head"><span class="star">🤖</span>Il tuo clone</div>
+    <div class="sb-body" id="body"></div>
+    <div class="sb-foot" id="foot"></div>
+  </aside>
+</main>
+<script type="module" src="clone.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analisi partita · Arrocco Plus</title>
+<link rel="stylesheet" href="lib/chessground.base.css">
+<link rel="stylesheet" href="lib/chessground.cburnett.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<main class="review">
+  <div class="evalbar" id="evalbar"><div class="fill" id="evalfill" style="height:50%"></div><span class="lbl" id="evaltext"></span></div>
+  <div class="boardcol">
+    <div class="player" id="ptop"></div>
+    <div id="board"></div>
+    <div class="player" id="pbot"></div>
+  </div>
+  <aside class="sidebar">
+    <div class="sb-head" style="position:relative"><span class="star">★</span><span id="headTitle">Analisi partita</span><button class="btn small" id="gear" title="Aspetto" style="position:absolute;right:10px">⚙</button></div>
+    <div class="sb-body" id="body"></div>
+    <div class="sb-foot" id="foot"></div>
+  </aside>
+</main>
+<dialog class="prefs" id="prefs">
+  <h3>Aspetto</h3>
+  <label>Scacchiera<div class="swatches" id="boards"></div></label>
+  <label>Pezzi<select id="pieces"></select><div class="pieceprev" id="pprev"></div></label>
+  <label style="display:flex;gap:8px;align-items:center;grid-template-columns:none"><input type="checkbox" id="sound" style="width:auto"> Suoni delle mosse</label>
+  <h3 style="margin-top:18px">Coach AI</h3>
+  <label>Chi spiega le mosse<select id="cbackend"><option value="ollama">AI locale (Ollama, gratis e offline)</option><option value="claude">Claude (API, a pagamento)</option><option value="off">Disattivato</option></select></label>
+  <label id="coll">Modello Ollama<input id="cmodel" list="cmodels"><datalist id="cmodels"></datalist></label>
+  <div id="ccl"><label>API key di Claude<input id="ckey" type="password" autocomplete="off" placeholder="sk-ant-…"></label>
+    <label>Modello<input id="cclaude"></label><div class="muted" style="font-size:12px">La chiave resta solo in questo browser.</div></div>
+  <form method="dialog" style="text-align:right"><button class="btn primary">Fatto</button></form>
+</dialog>
+<script type="module" src="review.js"></script>
+</body>
+</html>

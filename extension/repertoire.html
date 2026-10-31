@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repertorio · Arrocco Plus</title>
+<link rel="stylesheet" href="lib/chessground.base.css">
+<link rel="stylesheet" href="lib/chessground.cburnett.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<header class="topbar"><span class="logo">📖</span><h1>Il tuo repertorio</h1>
+  <form class="filters" id="form" style="margin-left:auto;grid-template-columns:repeat(4,auto)">
+    <label><span>Giocatore</span><input id="user" placeholder="username" autocomplete="off" required></label>
+    <label><span>Colore</span><select id="color"><option value="w">Bianco</option><option value="b">Nero</option></select></label>
+    <label><span>Cadenza</span><select id="tc"><option value="all">Tutte</option><option value="bullet">Bullet</option><option value="blitz">Blitz</option><option value="rapid">Rapid</option><option value="daily">Daily</option></select></label>
+    <label><span>Periodo</span><select id="period"><option value="3">3 mesi</option><option value="6">6 mesi</option><option value="12" selected>1 anno</option><option value="all">Sempre</option></select></label>
+    <button hidden></button>
+  </form>
+</header>
+<main class="review" style="grid-template-columns: var(--board) 440px">
+  <div class="boardcol"><div id="board"></div></div>
+  <aside class="sidebar">
+    <div class="sb-head"><span id="mode">Esplora</span></div>
+    <div class="sb-body" id="body"><div class="empty">Scrivi il tuo username in alto e premi Invio.</div></div>
+    <div class="sb-foot" id="foot"></div>
+  </aside>
+</main>
+<div id="tip"></div>
+<script type="module" src="repertoire.js"></script>
+</body>
+</html>

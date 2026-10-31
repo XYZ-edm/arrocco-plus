@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Arrocco Plus",
+  "version": "0.9.0",
+  "description": "Analisi illimitate e statistiche delle tue partite, calcolate in locale con Stockfish 19.",
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Arrocco Plus", "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" } },
+  "content_scripts": [{ "matches": ["https://www.chess.com/*"], "js": ["content.js"] }],
+  "web_accessible_resources": [{ "resources": ["review.html"], "matches": ["https://www.chess.com/*"] }],
+  "content_security_policy": { "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'" }
+}
