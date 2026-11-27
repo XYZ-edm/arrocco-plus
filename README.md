@@ -20,9 +20,9 @@ Move-by-move review, deep statistics, puzzles from your own mistakes, and an AI 
 
 ## Quick start
 
-1. Download this repository (green **Code** button → *Download ZIP*) and unzip it.
-2. **Chrome / Edge / Brave:** open `chrome://extensions`, turn on *Developer mode*, click *Load unpacked* and pick the `extension/` folder.
-   **Safari (macOS):** run `./build-safari.sh` (needs Xcode).
+1. Download `arrocco-plus-extension.zip` from the [latest release](https://github.com/XYZ-edm/arrocco-plus/releases/latest) and unzip it.
+2. **Chrome / Edge / Brave:** open `chrome://extensions`, turn on *Developer mode*, click *Load unpacked* and pick the unzipped folder.
+   **Safari (macOS):** clone this repository and run `./build-safari.sh` (needs Xcode).
 3. Open one of your **finished** games and press **★ Analizza con Arrocco**, or open the extension popup and paste any PGN.
 
 ## What's inside
