@@ -95,7 +95,7 @@ $('sound').onchange = ev => setTheme({ sound: ev.target.checked });
 
 // ---------- board ----------
 const cg = Chessground($('board'), { drawable: { brushes: BRUSHES },
-  orientation, coordinates: true, animation: { duration: 160 },
+  orientation, coordinates: true, animation: { duration: 260 },
   movable: { free: false, showDests: true, events: { after: onMove } },
   premovable: { enabled: false }, highlight: { lastMove: true, check: true },
 });
@@ -112,7 +112,7 @@ function setEval(lines, fen) {
   $('evalfill').style.height = e.win + '%';
   lbl.textContent = e.label.replace(/^[+-]/, '');
   const atBottom = whiteUp === (orientation === 'white');
-  Object.assign(lbl.style, { top: atBottom ? '' : '4px', bottom: atBottom ? '4px' : '', color: whiteUp ? '#2a3038' : '#fff' });
+  Object.assign(lbl.style, { top: atBottom ? '' : '4px', bottom: atBottom ? '4px' : '', color: whiteUp ? '#2a2446' : '#fff' });
 }
 
 // ---------- helpers ----------
@@ -146,7 +146,7 @@ function coachMove(k) {
   }
   if (r.cls === 'miss') tips.push('Potevi punire l’errore dell’avversario.');
   if (WORSE.includes(r.cls) && r.best) tips.push(`Era meglio <b>${r.best}</b>.`);
-  else if (['excellent', 'good'].includes(r.cls) && r.best) tips.push(`Il motore preferiva <b>${r.best}</b> (freccia verde).`);
+  else if (['excellent', 'good'].includes(r.cls) && r.best) tips.push(`Il motore preferiva <b>${r.best}</b> (freccia arancione).`);
   return `<span class="eval">${evalLabel(k + 1)}</span>${badge(r.cls)} <b>${moveNo(m)}${m.san}</b> ${PHR[r.cls]}<br>${tips.join(' ')}`;
 }
 
@@ -236,10 +236,10 @@ function graphSvg() {
     const y = 100 - whiteEval(evals[k + 1], fens[k + 1]).win;
     return `<line x1="${xs(k + 1)}" x2="${xs(k + 1)}" y1="${y}" y2="${y}" stroke="${CLS[r.cls].color}" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
   }).join('');
-  return `<svg id="graph" viewBox="0 0 100 100" preserveAspectRatio="none"><rect width="100" height="100" fill="#2a3038"/>` +
+  return `<svg id="graph" viewBox="0 0 100 100" preserveAspectRatio="none"><rect width="100" height="100" fill="#2a2446"/>` +
     (pts.length > 1 ? `<polygon fill="#fff" points="0,100 ${pts.filter(Boolean).join(' ')} ${xs(evals.length - 1)},100"/>` : '') +
     `<line x1="0" x2="100" y1="50" y2="50" stroke="#7c838d" stroke-width="1" vector-effect="non-scaling-stroke"/>` +
-    (mode === 'review' ? `<line x1="${xs(cur)}" x2="${xs(cur)}" y1="0" y2="100" stroke="#34b38a" stroke-width="2" vector-effect="non-scaling-stroke"/>` : '') + dots + '</svg>';
+    (mode === 'review' ? `<line x1="${xs(cur)}" x2="${xs(cur)}" y1="0" y2="100" stroke="#ec4899" stroke-width="2" vector-effect="non-scaling-stroke"/>` : '') + dots + '</svg>';
 }
 
 function phaseBadge(c, ph) {
@@ -352,8 +352,33 @@ function show(i) {
   setBoard(fens[cur], mv && [mv.from, mv.to], shapes);
   setEval(evals[cur], fens[cur]);
   mode === 'review' ? renderReview() : renderSummary();
+  if (mode === 'review' && cur !== shown) celebrate(r, mv);
+  shown = cur;
   const at = cur; // auto-explain the move the user stops on
   if (r && mode === 'review' && autoAI()) setTimeout(() => at === cur && mode === 'review' && !variation && explain(at - 1, factsMove(at - 1)), 700);
+}
+
+// One-shot effects when you land on a move: the coach slides in, notable moves light up the board.
+let shown;
+function celebrate(r, mv) {
+  $('body').querySelector('.coach')?.animate([{ opacity: 0, transform: 'translateX(14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
+  const mate = mv?.san.endsWith('#');
+  if (!r || !(mate || NOTABLE.includes(r.cls))) return;
+  const color = mate ? '#ffb020' : CLS[r.cls].color;
+  $('board').animate([{ boxShadow: `0 0 0 6px ${color}, 0 0 70px 18px ${color}` }, { boxShadow: getComputedStyle($('board')).boxShadow }], { duration: 800, easing: 'ease-out' });
+  if (mate || ['brilliant', 'great'].includes(r.cls)) burst(mv.to);
+}
+function burst(square) {
+  const box = $('board').getBoundingClientRect(), size = box.width / 8, white = orientation === 'white';
+  const file = square.charCodeAt(0) - 97, rank = +square[1] - 1;
+  const x = box.left + size * ((white ? file : 7 - file) + 0.5), y = box.top + size * ((white ? 7 - rank : rank) + 0.5);
+  for (let i = 0; i < 28; i++) {
+    const p = document.body.appendChild(Object.assign(document.createElement('span'), { className: 'fx' }));
+    p.style.cssText = `left:${x}px;top:${y}px;background:${['#ffb020', '#ec4899', '#38d5ff', '#2ee6a6', '#fff'][i % 5]}`;
+    const a = (i / 28) * 2 * Math.PI, d = size * (0.9 + (i % 4) * 0.35);
+    p.animate([{ transform: 'translate(-50%, -50%) rotate(0)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d + size / 2}px) rotate(${i * 50}deg)`, opacity: 0 }],
+      { duration: 900, easing: 'cubic-bezier(.15,.7,.4,1)' }).onfinish = () => p.remove();
+  }
 }
 
 function flip() {

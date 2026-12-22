@@ -45,7 +45,7 @@ const nodeAt = p => p.reduce((n, san) => n?.kids.get(san), tree);
 const myTurn = fen => (fen.split(' ')[1] === $('color').value);
 const line = p => p.map((m, i) => (i % 2 ? m : `${i / 2 + 1}. ${m}`)).join(' ') || 'Posizione iniziale';
 
-const cg = Chessground($('board'), { drawable: { brushes: BRUSHES }, coordinates: true, viewOnly: false, movable: { free: false, events: { after: onBoardMove } }, animation: { duration: 160 } });
+const cg = Chessground($('board'), { drawable: { brushes: BRUSHES }, coordinates: true, viewOnly: false, movable: { free: false, events: { after: onBoardMove } }, animation: { duration: 260 } });
 function setBoard(fen, last) {
   const c = new Chess(fen), dests = new Map();
   for (const m of c.moves({ verbose: true })) dests.set(m.from, [...(dests.get(m.from) || []), m.to]);

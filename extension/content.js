@@ -5,8 +5,8 @@ const gameId = () => location.pathname.match(/\/game\/(?:(live|daily)\/)?(\d+)/)
 const LABEL = '★ Analizza con Arrocco';
 const btn = Object.assign(document.createElement('button'), { textContent: LABEL, hidden: true });
 btn.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:99999;padding:12px 18px;border:0;border-radius:10px;' +
-  'background:linear-gradient(#34b38a,#26946f);color:#fff;font:800 16px system-ui;cursor:pointer;text-shadow:0 1px 0 rgba(0,0,0,.2);' +
-  'box-shadow:inset 0 1px 0 rgba(178,224,104,.4),inset 0 -1px 0 #1f6e54,0 2px 8px rgba(0,0,0,.4)';
+  'background:linear-gradient(100deg,#8b5cf6,#ec4899);color:#fff;font:800 16px system-ui;cursor:pointer;text-shadow:0 1px 0 rgba(0,0,0,.2);' +
+  'box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 #5b21b6,0 2px 8px rgba(0,0,0,.4)';
 document.body.append(btn);
 setInterval(() => (btn.hidden = !gameId()), 1000); // chess.com is a SPA: the URL changes without page loads
 

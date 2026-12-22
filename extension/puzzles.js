@@ -37,7 +37,7 @@ function grade(ok) {
 }
 
 const cg = Chessground($('board'), { drawable: { brushes: BRUSHES },
-  coordinates: true, animation: { duration: 180 }, premovable: { enabled: false },
+  coordinates: true, animation: { duration: 260 }, premovable: { enabled: false },
   movable: { free: false, showDests: true, events: { after: onMove } },
 });
 const turnOf = fen => (fen.split(' ')[1] === 'w' ? 'white' : 'black');

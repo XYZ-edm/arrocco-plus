@@ -1,5 +1,5 @@
 // Tiny SVG/HTML chart builders. Every mark can carry data-tip="..." (one global tooltip).
-export const C = { win: '#34b38a', draw: '#9aa1ab', loss: '#e0473d', bar: '#6f6b8f', acc: '#5d9bcb', grid: 'rgba(255,255,255,.08)', axis: 'rgba(255,255,255,.5)' };
+export const C = { win: '#2ee6a6', draw: '#a6a1bd', loss: '#ff4d6d', bar: '#8b5cf6', acc: '#38d5ff', grid: 'rgba(255,255,255,.08)', axis: 'rgba(255,255,255,.5)' };
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tip = t => (t ? ` data-tip="${esc(t)}"` : '');
 const W = 700;

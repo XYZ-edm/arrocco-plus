@@ -18,7 +18,7 @@ const END_IT = {
   agreed: 'Accordo', repetition: 'Ripetizione', stalemated: 'Stallo', insufficient: 'Materiale insufficiente',
   '50move': 'Regola delle 50 mosse', timevsinsufficient: 'Tempo vs materiale insufficiente',
 };
-const SHADES = { W: ['#5cc9a2', '#34b38a', '#22876a', '#175c49'], D: ['#c3c8cf', '#9aa1ab', '#7c838d', '#525963', '#3a4048', '#2a2f36'], L: ['#e8746a', '#e0473d', '#b8322b', '#8f2621'] };
+const SHADES = { W: ['#7ff0c8', '#2ee6a6', '#22876a', '#175c49'], D: ['#c3c8cf', '#9aa1ab', '#7c838d', '#525963', '#3a4048', '#2a2f36'], L: ['#ff8fa3', '#ff4d6d', '#b8322b', '#8f2621'] };
 const NEED_ENGINE = 'Questa sezione usa l’analisi del motore: premi “Analizza” nella barra in alto.';
 let all = [], user = '', loadId = 0, profile = null, stats = null, bulk = null;
 const tabs = { acc: 'all', open: 'white', castle: 'phase', cls: null, clsn: 24 };

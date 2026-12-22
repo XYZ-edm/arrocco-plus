@@ -31,7 +31,7 @@ const think = (fensNow, legal, elo) => new Promise(done => {
   worker.postMessage({ type: 'analyse', id, fens: fensNow, legal, selfElo: elo, oppoElo: elo });
 });
 
-const cg = Chessground($('board'), { drawable: { brushes: BRUSHES }, coordinates: true, animation: { duration: 200 }, premovable: { enabled: false }, movable: { free: false, showDests: true, events: { after: onMove } } });
+const cg = Chessground($('board'), { drawable: { brushes: BRUSHES }, coordinates: true, animation: { duration: 260 }, premovable: { enabled: false }, movable: { free: false, showDests: true, events: { after: onMove } } });
 function sync(lastMove) {
   const dests = new Map(), turn = game.turn() === 'w' ? 'white' : 'black';
   for (const m of game.moves({ verbose: true })) dests.set(m.from, [...(dests.get(m.from) || []), m.to]);
