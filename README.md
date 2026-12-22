@@ -4,8 +4,8 @@
 Move-by-move review, deep statistics, puzzles from your own mistakes, and an AI that plays like you.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/price-free-26946f?style=flat-square">
-  <img src="https://img.shields.io/badge/engine-Stockfish%2019%20(WASM)-34b38a?style=flat-square">
+  <img src="https://img.shields.io/badge/price-free-ec4899?style=flat-square">
+  <img src="https://img.shields.io/badge/engine-Stockfish%2019%20(WASM)-8b5cf6?style=flat-square">
   <img src="https://img.shields.io/badge/runs-100%25%20local-5b8fd6?style=flat-square">
   <img src="https://img.shields.io/badge/license-AGPL--3.0-9aa1ab?style=flat-square">
 </p>
